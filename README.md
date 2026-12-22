@@ -8,9 +8,8 @@ Assistente de voz para Windows. Diga "Rafael" e ele responde em voz alta, pesqui
 
 ## Como instalar
 
-1. Instale o [Ollama](https://ollama.com/download/windows).
-2. Baixe e abra o `Rafael-Setup.exe` (Avançar, Instalar, Concluir).
-3. Abra pelo atalho **Rafael**: na primeira vez ele baixa o cérebro com um botão.
+1. Baixe e abra o `Rafael-Setup.exe` (Avançar, Instalar, Concluir).
+2. Abra pelo atalho **Rafael**: na primeira vez ele pede a chave de um cérebro na nuvem (a do Gemini e a do Groq são grátis).
 
 Se aparecer "O Windows protegeu o computador", clique em "Mais informações" e depois em "Executar assim mesmo". O Rafael não tem assinatura digital paga.
 
@@ -20,4 +19,10 @@ O Rafael avisa sozinho quando sai uma versão nova e só instala com o seu cliqu
 
 ## Privacidade
 
-O reconhecimento de voz e o cérebro local rodam no seu computador. Perguntas sobre seus arquivos, histórico e tela não saem dele. Nada é coletado.
+A escuta normal roda no seu computador. O cérebro fica na nuvem (Claude, Gemini ou Groq, com a sua própria chave). Perguntas sobre seus arquivos, histórico e tela vão para o Claude; com o "Rafael ao vivo" ligado, a fala e esse texto também vão para o Google. Com o "Só no PC" ligado, nada vai para a nuvem. O criador não recebe nenhum dado seu: sem cadastro, sem telemetria.
+
+Política de privacidade, termos de uso e as 40 diretrizes de conformidade (segurança, LGPD e Código de Defesa do Consumidor): https://imluvingmachne-sys.github.io/rafael/#privacidade
+
+## Novo na v100
+
+O Rafael aprende: "olha como eu faço" grava uma tarefa para ele repetir com "confirmo", ele cria habilidades novas sozinho e monta uma equipe de ajudantes para pesquisas grandes (essas três precisam do Claude). Também: rosto animado, vídeo da semana com os clipes de jogo e Rafael com Rafael entre amigos.
