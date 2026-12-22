@@ -63,7 +63,7 @@
   .br:hover { color: #fff; background: rgba(var(--acc-rgb), .14); text-shadow: 0 0 10px rgba(var(--acc-rgb), .9); }
   .br:hover::before, .br:hover::after { border-color: #fff; }
   .br.big { font-size: 17px; padding: 16px 34px; }
-  /* Botão secundário (Ollama): mesmo formato, mais discreto que o do Rafael */
+  /* Botão secundário (Python): mesmo formato, mais discreto que o do Rafael */
   .br.sec { font-size: 13px; padding: 12px 22px; background: transparent; color: var(--dim); }
   .br.sec::before, .br.sec::after { border-color: var(--line); }
   .br.sec:hover { color: #fff; }
@@ -128,6 +128,26 @@
   details[open] summary::after { content: "−"; }
   details p { margin: 0 0 14px; color: var(--dim); font-size: 15.5px; }
 
+  /* Privacidade, termos e conformidade: texto longo numa coluna de leitura */
+  .doc { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
+  .doc .intro { margin: 0 0 18px; color: var(--fg); font-size: 15.5px; }
+  .doc details p, .doc details li { color: var(--dim); font-size: 15.5px; }
+  .doc details ul { margin: 0 0 14px; padding-left: 20px; }
+  .doc details li { margin-bottom: 6px; }
+  .doc code { font-size: 14px; color: var(--fg); }
+  .conf { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 34px; }
+  .conf h3 { font: 400 13px var(--font-label); letter-spacing: .2em; color: var(--acc); margin: 0 0 6px; }
+  .item { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .item .n { font: 400 15px var(--font-display); color: var(--dim); }
+  .item b { font-weight: 700; }
+  .item p { grid-column: 2 / 4; margin: 0; color: var(--dim); font-size: 15px; }
+  .item .tag { align-self: start; }
+  .tag.parc { color: var(--warn); border-color: rgba(242, 194, 123, .6); }
+  .tag.na { color: var(--dim); border-color: var(--line); }
+  .legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-size: 14px; color: var(--dim); margin: -14px 0 0; }
+  footer nav a { color: var(--dim); }
+  footer nav a:hover { color: var(--fg); }
+
   .final { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .final p { margin: 0; color: var(--dim); }
   .note { font-size: 13.5px; color: var(--dim); text-align: center; margin: 0; }
@@ -140,6 +160,9 @@
     .crystal { max-width: 280px; order: -1; }
     .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cmds, .reqs { grid-template-columns: 1fr; }
+    .item { grid-template-columns: 28px minmax(0, 1fr); }
+    .item .tag { grid-column: 2; justify-self: start; }
+    .item p { grid-column: 2; }
   }
   @media (max-width: 460px) { .boxes { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .br { transition: none; } }
@@ -151,20 +174,19 @@
 <div class="wrap">
 <main>
   <nav class="top" aria-label="Seções">
-    <span>RAFAEL · v52</span>
-    <span><a href="#faz">O QUE FAZ</a> · <a href="#instalar">INSTALAR</a> · <a href="#perguntas">PERGUNTAS</a></span>
+    <span>RAFAEL · v100</span>
+    <span><a href="#novo">NOVO</a> · <a href="#faz">O QUE FAZ</a> · <a href="#instalar">INSTALAR</a> · <a href="#perguntas">PERGUNTAS</a> · <a href="#privacidade">PRIVACIDADE</a></span>
   </nav>
 
   <section class="hero">
     <div>
       <p class="eyebrow">ARCANJO DO CONHECIMENTO</p>
       <h1>RAFAEL</h1>
-      <p class="lede">Um assistente de voz para o seu Windows. Diga "Rafael" e ele responde, pesquisa na internet, abre seus programas e cria seus arquivos. O que é seu fica no seu computador.</p>
+      <p class="lede">Um assistente de voz para o seu Windows. Diga "Rafael" e ele responde, pesquisa na internet, abre seus programas, cria seus arquivos e aprende tarefas novas vendo você fazer. Você decide o que vai para a nuvem.</p>
       <div class="cta">
         <a class="br big" href="https://github.com/imluvingmachne-sys/rafael/releases/latest/download/Rafael-Setup.exe" id="dl">BAIXAR O RAFAEL</a>
-        <a class="br sec" href="https://ollama.com/download/windows" target="_blank" rel="noopener">BAIXAR O OLLAMA</a>
       </div>
-      <p class="meta">Windows 10 e 11 · grátis · instalador de cerca de 90 MB. O Ollama é o programa que roda o cérebro do Rafael: instale os dois.</p>
+      <p class="meta">Windows 10 e 11 · grátis · instalador de cerca de 110 MB. Para conversar, use a chave de um cérebro na nuvem (o Gemini e o Groq têm uso grátis).</p>
       <div class="cta opc">
         <a class="br sec" href="https://www.python.org/downloads/" target="_blank" rel="noopener">BAIXAR O PYTHON</a>
         <span class="meta">Opcional: só para os scripts e habilidades da Oficina.</span>
@@ -173,12 +195,25 @@
     <canvas class="crystal" id="crystal" role="img" aria-label="O cristal do Rafael, um icosaedro de luz girando"></canvas>
   </section>
 
+  <section id="novo">
+    <h2>NOVO NA V100: ELE APRENDE<small>A maior versão do Rafael até hoje. As três primeiras precisam do Claude.</small></h2>
+    <div class="boxes">
+      <div class="box"><h3>[ OLHA COMO EU FAÇO ]</h3><p>Você faz a tarefa uma vez e ele grava os passos. Depois repete quando você pedir, mostrando a lista antes e esperando o "confirmo".</p><span class="say">"Rafael, olha como eu faço"</span></div>
+      <div class="box"><h3>[ APRENDE SOZINHO ]</h3><p>Quando não sabe fazer algo, ele escreve uma habilidade nova, testa uma vez com você e só guarda se funcionar.</p><span class="say">"Rafael, aprende a renomear minhas fotos por data"</span></div>
+      <div class="box"><h3>[ EQUIPE ]</h3><p>Pesquisa grande vira trabalho em grupo: até três ajudantes em paralelo e um relatório pronto no fim. Eles só leem e escrevem, nunca mexem no PC.</p><span class="say">"Rafael, monta uma equipe para comparar notebooks"</span></div>
+      <div class="box"><h3>[ ROSTO ]</h3><p>Um rosto animado na tela: a boca acompanha a voz e a expressão acompanha o humor dele.</p></div>
+      <div class="box"><h3>[ DIRETOR ]</h3><p>Junta os clipes de jogo da semana num vídeo com cortes e narração, feito no seu PC.</p><span class="say">"Rafael, faz o vídeo da semana"</span></div>
+      <div class="box"><h3>[ RAFAEL COM RAFAEL ]</h3><p>O seu Rafael fala com o de um amigo: combina partida, avisa quem está online e troca rotinas, com aprovação dos dois. Vem desligado.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">Também desde a última versão: hábitos e tarefas pela voz, nota de saúde do PC com faxina dos temporários, resumo da noite e lembranças, gestos pela webcam (vem desligado), acesso pelo celular e pelo Telegram (vêm desligados) e um primeiro uso guiado que mostra o que funciona de graça.</p>
+  </section>
+
   <section id="faz">
     <h2>O QUE ELE FAZ<small>Cada caixa é uma das telas do menu do Rafael.</small></h2>
     <div class="boxes">
       <div class="box"><h3>[ VOZ ]</h3><p>Fica ouvindo em segundo plano. Você chama pelo nome, ele responde em voz alta em português. Para interromper: "Rafael, para".</p><span class="say">"Rafael, que horas são em Tóquio?"</span></div>
       <div class="box"><h3>[ INTERNET ]</h3><p>Notícias, placares de futebol ao vivo, cotação do dólar e do bitcoin, Wikipédia e vídeos do YouTube, sempre do dia.</p><span class="say">"Rafael, o Cruzeiro joga hoje?"</span></div>
-      <div class="box"><h3>[ COMPUTADOR ]</h3><p>Abre e fecha programas, jogos e sites, mexe nas janelas e nas abas. Antes de fechar um jogo, ele pede "confirmo".</p><span class="say">"Rafael, abre o Spotify"</span></div>
+      <div class="box"><h3>[ COMPUTADOR ]</h3><p>Abre e fecha programas, jogos e sites, mexe nas janelas e nas abas. Fecha um jogo ou até 3 janelas na hora, e "Rafael, desfaz" volta atrás. Desligar e reiniciar pedem "confirmo".</p><span class="say">"Rafael, abre o Spotify"</span></div>
       <div class="box"><h3>[ ARQUIVOS ]</h3><p>Cria apresentações, documentos e planilhas com conteúdo pesquisado, e imagens com crédito quando você pede.</p><span class="say">"Rafael, faz uma apresentação sobre o Egito antigo com imagens"</span></div>
       <div class="box"><h3>[ MEMÓRIA ]</h3><p>Lembretes com aviso do Windows, notas, fatos que você pede para ele guardar e a conversa das últimas duas horas.</p><span class="say">"Rafael, me lembra de beber água às 15h"</span></div>
       <div class="box"><h3>[ OFICINA ]</h3><p>Escreve pequenos programas para tarefas chatas, como organizar a pasta Downloads. Mostra o código e só roda se você disser "confirmo".</p><span class="say">"Rafael, organiza meus downloads por tipo"</span></div>
@@ -198,14 +233,14 @@
   </section>
 
   <section>
-    <h2>DE ONDE VEM A INTELIGÊNCIA<small>Funciona de graça. Os cérebros na nuvem são opcionais, cada um com a sua própria chave.</small></h2>
+    <h2>DE ONDE VEM A INTELIGÊNCIA<small>O cérebro fica na nuvem. Escolha um ou mais, cada um com a sua própria chave.</small></h2>
     <div class="tablewrap">
       <table class="brains">
         <thead><tr><th>CÉREBRO</th><th>ONDE RODA</th><th>CUSTO</th><th>QUANDO USA</th></tr></thead>
         <tbody>
-          <tr><td>Qwen3 (local)</td><td>Na sua placa de vídeo, pelo Ollama</td><td><span class="tag">GRÁTIS</span></td><td>Sempre disponível, mesmo sem internet. Perguntas sobre seus arquivos ficam só nele.</td></tr>
-          <tr><td>Gemini</td><td>Nuvem do Google</td><td><span class="tag">GRÁTIS COM LIMITE</span></td><td>Perguntas de internet, com a busca do Google. Opcional.</td></tr>
-          <tr><td>Claude Haiku</td><td>Nuvem da Anthropic</td><td><span class="tag">CENTAVOS</span></td><td>O mais esperto no dia a dia. Créditos pré-pagos, cerca de US$ 0,001 por pergunta. Opcional.</td></tr>
+          <tr><td>Groq</td><td>Nuvem do Groq</td><td><span class="tag">GRÁTIS COM LIMITE</span></td><td>Respostas rápidas no dia a dia.</td></tr>
+          <tr><td>Gemini</td><td>Nuvem do Google</td><td><span class="tag">GRÁTIS COM LIMITE</span></td><td>Perguntas de internet, com a busca do Google, e a voz do "Rafael ao vivo".</td></tr>
+          <tr><td>Claude</td><td>Nuvem da Anthropic</td><td><span class="tag">PAGO POR USO</span></td><td>O único que mexe no seu PC: arquivos, histórico, tela, tarefas aprendidas e a equipe. Usa o Haiku 5.5 no dia a dia e o Opus 5.5, mais caro, no "pensa a fundo". Créditos pré-pagos na sua conta da Anthropic, pelos <a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener">preços dela</a>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -214,10 +249,8 @@
   <section id="instalar">
     <h2>INSTALAR</h2>
     <ol class="steps">
-      <li><div><strong>Instale o Ollama</strong><p>É o programa que roda o cérebro local. O botão abre o site oficial do Ollama: baixe e instale normalmente.</p>
-        <a class="br sec step-bt" href="https://ollama.com/download/windows" target="_blank" rel="noopener">BAIXAR O OLLAMA</a></div></li>
       <li><div><strong>Baixe e abra o instalador</strong><p>Clique em "Baixar o Rafael" e abra o Rafael-Setup.exe. É um instalador normal: Avançar, Instalar, Concluir. Ele cria o atalho Rafael e não pede senha de administrador. Versões anteriores ficam em <a href="https://github.com/imluvingmachne-sys/rafael/releases" target="_blank" rel="noopener">todas as versões</a>.</p></div></li>
-      <li><div><strong>Abra o Rafael</strong><p>Na primeira vez ele mostra o que falta e baixa o cérebro com um botão e uma barra de progresso (cerca de 5 GB, uma vez só). Depois é só dizer "Rafael".</p></div></li>
+      <li><div><strong>Abra o Rafael</strong><p>Na primeira vez ele pede o nome, a voz e a chave de um cérebro (a do Gemini e a do Groq são grátis). Depois é só dizer "Rafael".</p></div></li>
     </ol>
     <div class="opcbox">
       <p><b>Opcional: Python, para a Oficina.</b> Os scripts e habilidades da Oficina (como "organiza meus Downloads por tipo") precisam do Python. O resto do Rafael funciona sem ele. Na instalação, deixe marcada a opção "Add python.exe to PATH".</p>
@@ -231,33 +264,120 @@
     <div class="reqs">
       <div class="req"><span>Sistema</span><span>Windows 10 ou 11, 64 bits</span></div>
       <div class="req"><span>Memória</span><span>8 GB de RAM (16 GB recomendado)</span></div>
-      <div class="req"><span>Placa de vídeo</span><span>Opcional. NVIDIA com 6 GB ou mais deixa tudo rápido</span></div>
-      <div class="req"><span>Espaço</span><span>Cerca de 8 GB com o cérebro e a voz</span></div>
+      <div class="req"><span>Placa de vídeo</span><span>Opcional. NVIDIA deixa o reconhecimento de voz mais rápido</span></div>
+      <div class="req"><span>Espaço</span><span>Cerca de 1 GB com a voz</span></div>
       <div class="req"><span>Microfone</span><span>Qualquer um. Também dá para escrever</span></div>
-      <div class="req"><span>Internet</span><span>Para a voz, a pesquisa e as atualizações</span></div>
+      <div class="req"><span>Internet</span><span>Para o cérebro, a voz, a pesquisa e as atualizações</span></div>
     </div>
   </section>
 
   <section id="perguntas">
     <h2>PERGUNTAS</h2>
     <div class="faq">
-      <details><summary>Preciso pagar alguma coisa?</summary><p>Não. O Rafael e o cérebro local são grátis. Só o Claude é pago, e é opcional: você coloca créditos na sua própria conta da Anthropic se quiser respostas mais inteligentes.</p></details>
-      <details><summary>Ele ouve tudo o que eu falo?</summary><p>O reconhecimento de voz roda no seu computador e o áudio não sai dele. O Rafael só registra o que vem depois do nome "Rafael". Dá para pausar a escuta pelo ícone perto do relógio.</p></details>
-      <details><summary>Meus arquivos vão para a internet?</summary><p>Não. Perguntas sobre seus arquivos, histórico dos navegadores e a sua tela são respondidas só pelo cérebro local. Ele nunca lê senhas, cookies ou cartões.</p></details>
+      <details><summary>Preciso pagar alguma coisa?</summary><p>Não. O Rafael é grátis, e o Gemini e o Groq têm uso grátis com limite. Com eles, o Rafael conversa, pesquisa e usa as habilidades prontas. O Claude é pago e opcional: é ele que mexe nos seus arquivos, aprende tarefas e comanda a equipe. Você coloca créditos na sua própria conta da Anthropic, se quiser.</p></details>
+      <details><summary>Ele ouve tudo o que eu falo?</summary><p>A escuta normal roda no seu computador e o áudio não sai dele. O Rafael só registra o que vem depois do nome "Rafael". Se você ligar o "Rafael ao vivo", a sua fala vai para o Gemini Live, do Google, para ele responder na hora. Dá para pausar a escuta pelo ícone perto do relógio.</p></details>
+      <details><summary>Meus arquivos vão para a internet?</summary><p>Só quando você pergunta sobre eles. Aí a pergunta e o que ele lê vão para o Claude. Com o "Rafael ao vivo" ligado, esse texto também vai para o Google, para a voz do ao vivo falar a resposta. Com o "Só no PC" ligado, nada vai para a nuvem. Ele nunca lê senhas, cookies ou cartões. Detalhes na <a href="#privacidade">política de privacidade</a>.</p></details>
       <details><summary>Ele pesa no meu PC enquanto eu jogo?</summary><p>Em Desempenho você escolhe Máximo, Equilibrado ou Leve, e cada um se adapta à sua placa. Antes de jogar, diga "Rafael, modo jogo" para liberar a placa de vídeo.</p></details>
-      <details><summary>Ele se atualiza sozinho?</summary><p>Sim. Quando sai uma versão nova, ele avisa e mostra o que mudou. Só instala se você clicar, e só aceita pacotes assinados pelo criador. Suas notas e ajustes continuam.</p></details>
-      <details><summary>Ele faz coisas sem eu pedir?</summary><p>Não. Ele só age quando você pede, nunca porque um site ou mensagem mandou, e pede "confirmo" antes de fechar jogos, várias janelas ou rodar um programa da Oficina.</p></details>
+      <details><summary>Ele se atualiza sozinho?</summary><p>Sim. Quando sai uma versão nova, ele avisa e mostra o que mudou. Só instala se você clicar, e só aceita pacotes assinados pelo criador. Se a versão nova não abrir em 90 segundos, ele volta sozinho para a anterior. Suas notas e ajustes continuam.</p></details>
+      <details><summary>Ele faz coisas sem eu pedir?</summary><p>No seu PC, não. Ele só age quando você pede, nunca porque um site, e-mail ou mensagem mandou. Pede "confirmo" antes de desligar, mandar mensagens, rodar um programa da Oficina ou repetir uma tarefa aprendida. Por conta própria ele só fala: lembretes, o resumo da noite às 22h e sugestões de rotina a partir dos programas que você abre. Tudo isso se desliga em Ajustes.</p></details>
+    </div>
+  </section>
+
+  <section id="privacidade">
+    <h2>POLÍTICA DE PRIVACIDADE<small>De acordo com a LGPD (Lei 13.709/2018). Última atualização: 21/12/2026.</small></h2>
+    <div class="doc">
+      <p class="intro">Resumo: o site e o Rafael não pedem cadastro, não têm conta e não mandam nada para o criador. O que o Rafael guarda fica no seu computador. O que vai para a nuvem vai para serviços que você mesmo liga, com a sua própria chave ou conta.</p>
+      <details><summary>Quem é o responsável</summary><p>O Rafael é um projeto pessoal e gratuito, sem empresa por trás, publicado pelo perfil <a href="https://github.com/imluvingmachne-sys" target="_blank" rel="noopener">imluvingmachne-sys</a> no GitHub. Dúvidas, pedidos sobre dados e avisos de falha: abra um chamado em <a href="https://github.com/imluvingmachne-sys/rafael/issues" target="_blank" rel="noopener">github.com/imluvingmachne-sys/rafael/issues</a>.</p></details>
+      <details><summary>O que este site trata</summary><p>O site é uma página estática hospedada no GitHub Pages. Ele não tem formulário, login, banco de dados, anúncios, análise de visitas nem cookies. Ao abrir a página, dois serviços recebem dados técnicos da conexão, como o endereço IP e o navegador:</p><ul><li>GitHub, que hospeda o site e o instalador (<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacidade do GitHub</a>).</li><li>Google Fonts, que entrega as letras da página (<a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">privacidade do Google</a>).</li></ul><p>Base legal: legítimo interesse (art. 7º, IX), só para entregar a página. O criador do Rafael não tem acesso a esses registros.</p></details>
+      <details><summary>O que o Rafael guarda no seu computador</summary><p>Notas, lembretes, fatos que você pede para guardar, ajustes, a conversa das últimas duas horas, hábitos e tarefas, os passos das tarefas que você ensinou com "olha como eu faço" (nunca campos de senha, cartão ou PIN), quais programas você abre nos últimos 30 dias (para sugerir rotinas) e um registro técnico de erros e ações. Tudo fica na pasta <code>%APPDATA%\Sabio</code> do seu usuário do Windows. As chaves dos cérebros e os tokens ficam cifrados com a proteção do Windows (DPAPI), presos à sua conta. O Rafael não tem telemetria: nada disso é enviado ao criador.</p></details>
+      <details><summary>O que vai para a nuvem, e para quem</summary><p>Só vai para a nuvem o que é preciso para o recurso que você usou, e só para o serviço que você ligou:</p><ul><li><b>Claude (Anthropic):</b> suas perguntas e, quando você pergunta sobre eles, trechos dos seus arquivos, do histórico, da agenda ou da tela.</li><li><b>Gemini (Google):</b> suas perguntas de internet. Com o "Rafael ao vivo" ligado, também a sua fala e o texto das respostas, inclusive o que veio do PC.</li><li><b>Groq:</b> perguntas do dia a dia, nunca seus arquivos.</li><li><b>Voz:</b> a voz padrão usa o serviço de voz da Microsoft, que recebe o texto a ser falado. Vozes opcionais, como ElevenLabs e Google, recebem o texto do mesmo jeito.</li><li><b>Contas que você conectar</b> (Gmail, Google Drive, Agenda do Google, Telegram, celular): vêm desligadas e só são usadas quando você pede.</li><li><b>Rafael com Rafael</b> (vem desligado): mensagens com o Rafael de um amigo passam cifradas (AES-GCM) pelo serviço ntfy.sh. Nada que chega vira ação no seu PC.</li><li><b>Conexões</b>: programas que você conectar ao Rafael recebem só o que ele pede a eles, e cada conexão nova precisa de "confirmo".</li><li><b>Ata de reunião</b>: só transcreve depois do "confirmo", e todos na conversa precisam concordar.</li><li><b>Pesquisa e notícias:</b> o termo pesquisado vai para os sites de busca e de notícias consultados.</li></ul><p>Com o "Só no PC" ligado, nada disso acontece. O Rafael nunca lê senhas, cookies ou dados de cartão, e apaga chaves e dados pessoais do registro antes de gravar.</p></details>
+      <details><summary>Finalidades e bases legais</summary><ul><li>Responder, pesquisar e criar arquivos a seu pedido: execução do que você solicitou (art. 7º, V).</li><li>Lembrar notas, preferências e a conversa recente: o mesmo, e você apaga quando quiser.</li><li>Registro técnico local: segurança e correção de erros (art. 7º, IX), sem dados pessoais.</li><li>Recursos sensíveis, como câmera para gestos, voz do dono e acesso pelo celular: consentimento (art. 7º, I). Eles vêm desligados e só funcionam depois que você liga.</li></ul></details>
+      <details><summary>Consentimento e como mudar de ideia</summary><p>Nenhum serviço de nuvem funciona antes de você colar a sua chave ou ligar a opção. Para retirar o consentimento, desligue a opção em Ajustes, apague a chave ou ligue o "Só no PC". Para cortar de vez, revogue a chave no painel do serviço.</p></details>
+      <details><summary>Cookies</summary><p>Este site não cria cookies e não usa rastreadores. O Rafael não instala cookies de rastreamento. Os serviços de nuvem que você usar seguem as políticas deles.</p></details>
+      <details><summary>Quanto tempo os dados ficam</summary><p>No seu PC, até você apagar. A conversa recente some sozinha depois de duas horas, e a lista de programas abertos guarda só os últimos 30 dias. A atualização e a desinstalação não apagam a pasta <code>%APPDATA%\Sabio</code>, para você não perder suas notas. Na nuvem, cada serviço guarda pelo prazo da política dele.</p></details>
+      <details><summary>Seus direitos e como apagar tudo</summary><p>A LGPD garante acesso, correção, eliminação, portabilidade, informação sobre compartilhamento e revogação do consentimento (art. 18). Como o criador do Rafael não guarda dados seus, não há cópia nossa para pedir. Você exerce esses direitos assim:</p><ul><li>Ver, corrigir e apagar: pelas telas de Memória, Notas e Ajustes do Rafael.</li><li>Levar seus dados: o backup em um clique gera uma cópia que você pode guardar.</li><li>Apagar tudo: desinstale o Rafael e apague a pasta <code>%APPDATA%\Sabio</code>. Depois, revogue as chaves nos painéis dos serviços.</li><li>Dados já enviados a um serviço de nuvem: peça direto a ele, pelos canais de privacidade da Anthropic, do Google, do Groq ou da Microsoft.</li><li>Se não for atendido, você pode reclamar à ANPD (gov.br/anpd).</li></ul></details>
+      <details><summary>Quem trata dados junto</summary><p>O Rafael não contrata nenhum serviço para tratar os seus dados. Os cérebros, as vozes e as contas conectadas são contratados por você, na sua conta e sob os termos de cada um. O site usa o GitHub como hospedagem, sob os termos do GitHub.</p></details>
+    </div>
+  </section>
+
+  <section id="termos">
+    <h2>TERMOS DE USO<small>Ao baixar ou usar o Rafael, você concorda com estes termos.</small></h2>
+    <div class="doc">
+      <details><summary>Fornecedor</summary><p>O Rafael é um projeto pessoal, sem empresa, publicado pelo perfil <a href="https://github.com/imluvingmachne-sys" target="_blank" rel="noopener">imluvingmachne-sys</a> no GitHub. Contato: <a href="https://github.com/imluvingmachne-sys/rafael/issues" target="_blank" rel="noopener">chamados do projeto</a>.</p></details>
+      <details><summary>Preço e cobranças</summary><p>O Rafael é grátis. Não tem plano pago, assinatura, compra dentro do app nem cobrança escondida. O criador não recebe nenhum pagamento seu.</p><p>Os cérebros são de outras empresas. O Gemini e o Groq têm uso grátis com limite. O Claude é opcional e pago à Anthropic, com créditos pré-pagos na sua conta, cerca de US$ 0,001 por pergunta. Essas cobranças são feitas por elas, nos seus painéis, não pelo Rafael.</p></details>
+      <details><summary>Cancelamento e reembolso</summary><p>Não há assinatura para cancelar: para parar, é só desinstalar. Como o Rafael não cobra nada, não há valor a reembolsar. Créditos comprados de outras empresas seguem a política de reembolso de cada uma.</p></details>
+      <details><summary>Inteligência artificial</summary><p>O Rafael é um assistente de inteligência artificial, não uma pessoa. As respostas são geradas por modelos de IA da Anthropic, do Google ou do Groq, e a voz é sintética. Ele pode errar, inventar informação ou entender mal. Confira respostas importantes, principalmente de saúde, dinheiro e direito. Ele mostra a fonte da resposta e pede "confirmo" antes de ações que mudam o seu computador.</p></details>
+      <details><summary>Uso permitido</summary><p>Use o Rafael só no seu computador ou em um computador em que você tem permissão. Não use para violar a lei ou direitos de outras pessoas, nem para ler contas, arquivos ou conversas de terceiros sem autorização. Você é responsável pelo que pede e pelas chaves que usa.</p></details>
+      <details><summary>Licenças</summary><p>O Rafael é de uso livre e gratuito para uso pessoal, entregue "como está", sem garantia. Os componentes de terceiros mantêm as próprias licenças, entre eles o OpenJarvis (Apache-2.0) e as fontes deste site (SIL Open Font License). Os serviços de nuvem seguem os termos de cada empresa.</p></details>
+      <details><summary>Publicidade e depoimentos</summary><p>O site e o Rafael não têm anúncios, patrocínio nem links de afiliado. Os serviços citados aparecem só porque o Rafael funciona com eles. O site não publica depoimentos. Se um dia publicar, serão de pessoas reais, com autorização delas.</p></details>
+      <details><summary>Mudanças nestes termos</summary><p>Quando estes termos ou a política mudarem, a data no topo muda junto e a mudança aparece nas notas da versão.</p></details>
+    </div>
+  </section>
+
+  <section id="conformidade">
+    <h2>CONFORMIDADE<small>As 40 diretrizes de segurança, LGPD e Código de Defesa do Consumidor, uma por uma. Revisada a cada versão.</small></h2>
+    <p class="legenda"><span><span class="tag">FEITO</span> atendido</span><span><span class="tag parc">PARCIAL</span> em parte</span><span><span class="tag na">NÃO SE APLICA</span> o Rafael não tem isso</span></p>
+    <div class="conf">
+      <div>
+        <h3>SEGURANÇA</h3>
+        <div class="item"><span class="n">1</span><b>Autenticação segura</b><span class="tag">FEITO</span><p>O site não tem login. No app, o acesso pelo celular vem desligado e pede senha de 6 dígitos mais um token. Cinco erros travam por 10 minutos.</p></div>
+        <div class="item"><span class="n">2</span><b>Controle de acesso</b><span class="tag">FEITO</span><p>O servidor interno do Rafael só responde ao próprio PC (127.0.0.1) e recusa pedidos de outros sites e extensões.</p></div>
+        <div class="item"><span class="n">3</span><b>Criptografia de dados</b><span class="tag">FEITO</span><p>Chaves e tokens ficam cifrados com a proteção do Windows (DPAPI). As mensagens do celular vão cifradas.</p></div>
+        <div class="item"><span class="n">4</span><b>HTTPS/TLS</b><span class="tag">FEITO</span><p>O site e o download usam só HTTPS. O Rafael fala com os cérebros e serviços por HTTPS.</p></div>
+        <div class="item"><span class="n">5</span><b>Hashing de senhas</b><span class="tag">FEITO</span><p>Da senha do celular, só o hash fica guardado. O site não guarda senha nenhuma.</p></div>
+        <div class="item"><span class="n">6</span><b>SQL injection</b><span class="tag">FEITO</span><p>O site não tem banco de dados. No app, os bancos são locais e os valores entram como parâmetros, nunca colados na consulta.</p></div>
+        <div class="item"><span class="n">7</span><b>XSS/CSRF</b><span class="tag">FEITO</span><p>O site é estático, sem formulário nem script de terceiros. O app confere a origem e um cabeçalho próprio em cada pedido, e trata texto de páginas e e-mails como dado, nunca como ordem.</p></div>
+        <div class="item"><span class="n">8</span><b>Rate limiting</b><span class="tag">FEITO</span><p>O app limita as ações por minuto e trava o acesso do celular depois de erros seguidos.</p></div>
+        <div class="item"><span class="n">9</span><b>Proteção de APIs</b><span class="tag">FEITO</span><p>As chaves ficam só no seu PC, nunca no código nem no site. Antes de qualquer resposta de ferramenta ir a um cérebro, as chaves são apagadas do texto.</p></div>
+        <div class="item"><span class="n">10</span><b>Auditoria de dependências</b><span class="tag parc">PARCIAL</span><p>As versões das bibliotecas ficam travadas e são revistas a cada versão. Ainda não há varredura automática de vulnerabilidades conhecidas.</p></div>
+        <div class="item"><span class="n">31</span><b>Backups automatizados</b><span class="tag parc">PARCIAL</span><p>A atualização guarda a versão anterior e volta sozinha se a nova não abrir em 90 segundos. O backup das suas notas é em um clique, não automático.</p></div>
+        <div class="item"><span class="n">32</span><b>Logs seguros</b><span class="tag">FEITO</span><p>O registro fica só no seu PC, sem chaves e sem dados pessoais, encadeado por hash para mostrar se alguém mexeu.</p></div>
+        <div class="item"><span class="n">33</span><b>Monitoramento de ameaças</b><span class="tag parc">PARCIAL</span><p>O app confere a integridade dos próprios arquivos e detecta tentativas de injeção de instruções. Não há monitoramento central, porque não há servidor.</p></div>
+        <div class="item"><span class="n">34</span><b>Resposta a incidentes</b><span class="tag">FEITO</span><p>Falha confirmada: correção, versão nova assinada e aviso na página de versões e no próprio app.</p></div>
+        <div class="item"><span class="n">35</span><b>Notificação de incidentes</b><span class="tag">FEITO</span><p>O criador não guarda dados de ninguém, então não há base que possa vazar. Se uma falha do Rafael puser seus dados em risco, o aviso sai neste site e no app assim que for confirmada.</p></div>
+        <div class="item"><span class="n">36</span><b>Testes de segurança</b><span class="tag">FEITO</span><p>Cada versão passa por uma bateria de testes automáticos, com ataques de injeção e as travas de ação.</p></div>
+        <div class="item"><span class="n">37</span><b>Revisão de código</b><span class="tag">FEITO</span><p>Cada versão passa por revisão de segurança, registrada no histórico de mudanças.</p></div>
+        <div class="item"><span class="n">38</span><b>Privilégios administrativos</b><span class="tag">FEITO</span><p>Instala e roda sem senha de administrador. Nunca pede.</p></div>
+        <div class="item"><span class="n">39</span><b>Gestão de vulnerabilidades</b><span class="tag">FEITO</span><p>Falhas podem ser relatadas nos <a href="https://github.com/imluvingmachne-sys/rafael/issues" target="_blank" rel="noopener">chamados do projeto</a>. O Rafael só aceita atualizações assinadas pelo criador.</p></div>
+      </div>
+      <div>
+        <h3>LGPD</h3>
+        <div class="item"><span class="n">11</span><b>Política de privacidade</b><span class="tag">FEITO</span><p>Publicada acima, em <a href="#privacidade">Política de privacidade</a>.</p></div>
+        <div class="item"><span class="n">12</span><b>Bases legais</b><span class="tag">FEITO</span><p>Indicadas para cada uso, em "Finalidades e bases legais".</p></div>
+        <div class="item"><span class="n">13</span><b>Minimização de dados</b><span class="tag">FEITO</span><p>Sem cadastro, sem conta, sem telemetria. Só vai para a nuvem o necessário para o recurso que você usou.</p></div>
+        <div class="item"><span class="n">14</span><b>Finalidades documentadas</b><span class="tag">FEITO</span><p>Cada envio está listado em "O que vai para a nuvem, e para quem".</p></div>
+        <div class="item"><span class="n">15</span><b>Gestão de consentimento</b><span class="tag">FEITO</span><p>Recursos sensíveis vêm desligados. Você liga e desliga em Ajustes, e o "Só no PC" corta a nuvem toda.</p></div>
+        <div class="item"><span class="n">16</span><b>Política de cookies</b><span class="tag">FEITO</span><p>O site não usa cookies nem rastreadores. Por isso não há aviso de cookies.</p></div>
+        <div class="item"><span class="n">17</span><b>Direitos dos titulares</b><span class="tag">FEITO</span><p>Como exercer cada direito está em "Seus direitos e como apagar tudo".</p></div>
+        <div class="item"><span class="n">18</span><b>Exclusão de dados</b><span class="tag">FEITO</span><p>Desinstale e apague a pasta <code>%APPDATA%\Sabio</code>. As notas e memórias também se apagam uma a uma no app.</p></div>
+        <div class="item"><span class="n">19</span><b>Retenção de dados</b><span class="tag">FEITO</span><p>Prazos em "Quanto tempo os dados ficam".</p></div>
+        <div class="item"><span class="n">20</span><b>Contratos com operadores</b><span class="tag na">NÃO SE APLICA</span><p>O Rafael não contrata ninguém para tratar seus dados. Os serviços de nuvem são contratados por você, na sua conta.</p></div>
+      </div>
+      <div>
+        <h3>CÓDIGO DE DEFESA DO CONSUMIDOR</h3>
+        <div class="item"><span class="n">21</span><b>Termos de uso</b><span class="tag">FEITO</span><p>Publicados acima, em <a href="#termos">Termos de uso</a>.</p></div>
+        <div class="item"><span class="n">22</span><b>Transparência de preços</b><span class="tag">FEITO</span><p>O Rafael é grátis. O custo dos cérebros de outras empresas está na tabela "De onde vem a inteligência".</p></div>
+        <div class="item"><span class="n">23</span><b>Cobranças transparentes</b><span class="tag na">NÃO SE APLICA</span><p>O Rafael não cobra nada. O Claude cobra direto na sua conta da Anthropic, em créditos pré-pagos.</p></div>
+        <div class="item"><span class="n">24</span><b>Cancelamento de assinaturas</b><span class="tag na">NÃO SE APLICA</span><p>Não há assinatura. Para parar, é só desinstalar.</p></div>
+        <div class="item"><span class="n">25</span><b>Política de reembolso</b><span class="tag na">NÃO SE APLICA</span><p>Não há pagamento ao Rafael. Créditos de outras empresas seguem a política delas.</p></div>
+        <div class="item"><span class="n">26</span><b>Identificação do fornecedor</b><span class="tag">FEITO</span><p>Projeto pessoal publicado pelo perfil imluvingmachne-sys no GitHub, com contato pelos chamados do projeto.</p></div>
+        <div class="item"><span class="n">27</span><b>Publicidade transparente</b><span class="tag">FEITO</span><p>Sem anúncios, patrocínio ou links de afiliado.</p></div>
+        <div class="item"><span class="n">28</span><b>Depoimentos autênticos</b><span class="tag">FEITO</span><p>O site não publica depoimentos. Se publicar, serão reais e autorizados.</p></div>
+        <div class="item"><span class="n">29</span><b>Licenças de uso</b><span class="tag">FEITO</span><p>Uso livre e gratuito, sem garantia. As licenças de terceiros estão nos <a href="#termos">Termos de uso</a>.</p></div>
+        <div class="item"><span class="n">30</span><b>Transparência sobre IA</b><span class="tag">FEITO</span><p>O Rafael diz que é uma IA, quais modelos usa, que a voz é sintética e que pode errar.</p></div>
+        <div class="item"><span class="n">40</span><b>Auditoria de conformidade</b><span class="tag">FEITO</span><p>Esta lista é revisada a cada versão. Última revisão: 21/12/2026.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="final">
     <a class="br big" href="https://github.com/imluvingmachne-sys/rafael/releases/latest/download/Rafael-Setup.exe">BAIXAR O RAFAEL</a>
-    <p>Versão v52 · Windows 10 e 11</p>
+    <p>Versão v100 · Windows 10 e 11</p>
   </section>
 
   <footer>
-    <span>Rafael · projeto independente</span>
-    <span>Voz e cérebro locais · nada é coletado</span>
+    <span>Rafael · projeto pessoal e gratuito · sem cookies e sem rastreadores</span>
+    <nav aria-label="Documentos"><a href="#privacidade">Privacidade</a> · <a href="#termos">Termos de uso</a> · <a href="#conformidade">Conformidade</a> · <a href="https://github.com/imluvingmachne-sys/rafael/issues" target="_blank" rel="noopener">Contato</a></nav>
   </footer>
 </main>
 </div>
